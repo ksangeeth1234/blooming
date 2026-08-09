@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Beautiful Girl</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="alternate icon" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Night sky / romantic gradient backdrop -->
+  <div class="sky">
+    <div class="moon-glow"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <!-- Floating ambience: leaves, hearts, sparkles get injected here by JS -->
+  <div class="ambience" id="ambience"></div>
+
+  <main class="stage">
+
+    <!-- STEP 1 : Intro -->
+    <section class="scene scene--intro is-active" id="scene-intro">
+      <p class="eyebrow">a small thing, grown slowly</p>
+      <h1 class="intro-line">I have something special for you&hellip;</h1>
+
+      <div class="bud-wrap">
+        <svg class="bud-svg" id="budSvg" viewBox="0 0 200 260" aria-hidden="true">
+          <!-- stem -->
+          <path class="stem" d="M100 260 C 100 200, 96 170, 100 150" />
+          <!-- leaves -->
+          <path class="leaf leaf-left" d="M100 210 C 60 205, 45 180, 55 160 C 80 165, 100 185, 100 210 Z" />
+          <path class="leaf leaf-right" d="M100 225 C 140 218, 158 195, 150 175 C 122 182, 100 200, 100 225 Z" />
+          <!-- closed bud (sepals wrapping) -->
+          <g class="bud-body" transform="translate(100,140)">
+            <path class="sepal sepal-1" d="M0,-46 C -20,-40 -26,-10 0,10 C 26,-10 20,-40 0,-46 Z" />
+            <g transform="rotate(60)"><path class="sepal sepal-2" d="M0,-46 C -14,-44 -18,-8 0,14 C 18,-8 14,-44 0,-46 Z" /></g>
+            <g transform="rotate(-60)"><path class="sepal sepal-3" d="M0,-46 C -14,-44 -18,-8 0,14 C 18,-8 14,-44 0,-46 Z" /></g>
+          </g>
+        </svg>
+      </div>
+
+      <button class="btn btn--primary" id="openHeartBtn">
+        <span>Open My Heart</span> <span class="heart-icon">❤️</span>
+      </button>
+    </section>
+
+    <!-- STEP 2 : Blooming flower + message -->
+    <section class="scene scene--bloom" id="scene-bloom">
+
+      <div class="flower-wrap" id="flowerWrap">
+        <div class="flower-glow" id="flowerGlow"></div>
+
+        <svg class="flower-svg" id="flowerSvg" viewBox="0 0 400 460" aria-hidden="true">
+          <defs>
+            <radialGradient id="petalGradA" cx="50%" cy="85%" r="80%">
+              <stop offset="0%" stop-color="#fff3ee"/>
+              <stop offset="45%" stop-color="#f6c2cf"/>
+              <stop offset="100%" stop-color="#d888a8"/>
+            </radialGradient>
+            <radialGradient id="petalGradB" cx="50%" cy="90%" r="85%">
+              <stop offset="0%" stop-color="#ffe9ee"/>
+              <stop offset="55%" stop-color="#eaa8c4"/>
+              <stop offset="100%" stop-color="#c479a3"/>
+            </radialGradient>
+            <radialGradient id="centerGrad" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#fff6d8"/>
+              <stop offset="55%" stop-color="#f6c67a"/>
+              <stop offset="100%" stop-color="#d99a4e"/>
+            </radialGradient>
+          </defs>
+
+          <!-- stem -->
+          <path class="fstem" d="M200 460 C 200 380, 194 340, 200 300" />
+          <path class="fleaf fleaf-left" d="M200 400 C 145 392, 122 358, 136 330 C 172 338, 200 366, 200 400 Z" />
+          <path class="fleaf fleaf-right" d="M200 420 C 258 410, 282 378, 268 350 C 230 358, 200 386, 200 420 Z" />
+
+          <!-- Outer layer of petals (8) -->
+          <g class="petal-layer petal-layer--outer" id="outerLayer" transform="translate(200,260)">
+            <!-- petals cloned/rotated via JS or repeated manually -->
+          </g>
+
+          <!-- Inner layer of petals (6, smaller, on top) -->
+          <g class="petal-layer petal-layer--inner" id="innerLayer" transform="translate(200,260)"></g>
+
+          <!-- Flower center -->
+          <circle class="flower-center" id="flowerCenter" cx="200" cy="260" r="26" fill="url(#centerGrad)" />
+          <g class="center-dots" id="centerDots" transform="translate(200,260)"></g>
+        </svg>
+      </div>
+
+      <div class="bloom-text" id="bloomText">
+        <h2 class="title-serif">For My Beautiful Girl <span class="heart-icon">❤️</span></h2>
+        <p class="poem">
+          Just like this flower slowly blooms,<br/>
+          my love for you grows more beautiful every day.
+        </p>
+        <button class="btn btn--glass" id="messageBtn">
+          <span>A Little Message For You</span> <span class="heart-icon">💕</span>
+        </button>
+      </div>
+
+      <!-- STEP 3: hidden romantic message card -->
+      <div class="message-card" id="messageCard">
+        <button class="close-btn" id="closeMessageBtn" aria-label="Close">&times;</button>
+        <p class="message-body" id="messageBody"></p>
+        <p class="signature">— always yours</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

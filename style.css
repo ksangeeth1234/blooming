@@ -1,0 +1,490 @@
+/* ============================================================
+   FOR MY BEAUTIFUL GIRL — romantic interactive flower page
+   Palette: midnight plum / rose petal / candlelight gold
+   ============================================================ */
+
+:root{
+  --plum-deep:   #170b24;
+  --plum-mid:    #2c1338;
+  --wine:        #4a1f3d;
+  --rose:        #e8a6c1;
+  --rose-soft:   #f6c9d8;
+  --gold:        #f0c184;
+  --gold-soft:   #f8dfb0;
+  --ivory:       #fdf3f0;
+
+  --glass-bg:    rgba(255, 235, 240, 0.08);
+  --glass-brd:   rgba(255, 255, 255, 0.28);
+
+  --serif: 'Cormorant Garamond', 'Marcellus', serif;
+  --display: 'Marcellus', serif;
+  --sans: 'Jost', sans-serif;
+
+  --ease-bloom: cubic-bezier(.22, 1, .36, 1);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+  background: var(--plum-deep);
+  color: var(--ivory);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------------------------------------------------------
+   BACKDROP
+--------------------------------------------------------- */
+.sky{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 45% at 50% 8%, rgba(240,193,132,0.12), transparent 60%),
+    linear-gradient(160deg, #1b0e2a 0%, #2c1338 30%, #4a1f3d 62%, #34142c 100%);
+  overflow:hidden;
+}
+
+.moon-glow{
+  position:absolute;
+  top: -10%;
+  left: 50%;
+  width: 480px;
+  height: 480px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(248,223,176,0.35) 0%, rgba(248,223,176,0.10) 40%, transparent 70%);
+  filter: blur(4px);
+  animation: moonBreathe 8s ease-in-out infinite;
+}
+
+@keyframes moonBreathe{
+  0%, 100%{ opacity: .75; transform: translateX(-50%) scale(1); }
+  50%{ opacity: 1; transform: translateX(-50%) scale(1.06); }
+}
+
+.stars{ position:absolute; inset:0; }
+.star{
+  position:absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff8ea;
+  opacity: .6;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%, 100%{ opacity: .15; }
+  50%{ opacity: .95; }
+}
+
+/* ---------------------------------------------------------
+   AMBIENCE (hearts / sparkles / leaves layer)
+--------------------------------------------------------- */
+.ambience{
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floaty{
+  position: absolute;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.floaty--heart{
+  font-size: 18px;
+  color: var(--rose-soft);
+  filter: drop-shadow(0 0 6px rgba(232,166,193,0.7));
+  animation: floatUp linear forwards;
+}
+
+.floaty--sparkle{
+  width: 8px;
+  height: 8px;
+  background: var(--gold-soft);
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px rgba(248,223,176,0.85);
+  animation: sparklePop ease-out forwards;
+}
+
+.floaty--leaf{
+  font-size: 16px;
+  color: #9fd8a6;
+  opacity: .55;
+  animation: leafDrift linear forwards;
+}
+
+@keyframes floatUp{
+  0%{ opacity: 0; transform: translateY(0) translateX(0) scale(.6) rotate(0deg); }
+  10%{ opacity: .95; }
+  85%{ opacity: .75; }
+  100%{ opacity: 0; transform: translateY(-220px) translateX(var(--drift, 30px)) scale(1) rotate(20deg); }
+}
+
+@keyframes sparklePop{
+  0%{ opacity: 0; transform: scale(0); }
+  35%{ opacity: 1; transform: scale(1.1); }
+  70%{ opacity: .85; }
+  100%{ opacity: 0; transform: scale(0.3) translateY(-40px); }
+}
+
+@keyframes leafDrift{
+  0%{ opacity: 0; transform: translate(0,0) rotate(0deg); }
+  10%{ opacity: .6; }
+  100%{ opacity: 0; transform: translate(var(--drift, -60px), 160px) rotate(160deg); }
+}
+
+/* ---------------------------------------------------------
+   STAGE / SCENES
+--------------------------------------------------------- */
+.stage{
+  position: relative;
+  z-index: 10;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px 48px;
+}
+
+.scene{
+  width: 100%;
+  max-width: 640px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.scene.is-active{ display: flex; }
+
+/* fade between scenes */
+.scene--intro{ animation: sceneIn .9s var(--ease-bloom) both; }
+.scene--bloom{ animation: sceneIn 1.1s var(--ease-bloom) both; }
+
+@keyframes sceneIn{
+  from{ opacity: 0; transform: translateY(14px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow{
+  font-family: var(--sans);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--gold-soft);
+  opacity: .8;
+  margin: 0 0 14px;
+}
+
+.intro-line{
+  font-family: var(--serif);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(22px, 4.4vw, 34px);
+  color: var(--ivory);
+  margin: 0 0 8px;
+  text-shadow: 0 0 18px rgba(232,166,193,0.25);
+}
+
+/* ---------------------------------------------------------
+   BUD
+--------------------------------------------------------- */
+.bud-wrap{
+  margin: 28px 0 34px;
+  animation: budSway 5s ease-in-out infinite;
+}
+
+@keyframes budSway{
+  0%, 100%{ transform: rotate(-1.4deg); }
+  50%{ transform: rotate(1.4deg); }
+}
+
+.bud-svg{ width: 150px; height: auto; overflow: visible; }
+
+.stem, .fstem{
+  fill: none;
+  stroke: #4f8b5a;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.leaf, .fleaf{
+  fill: #5da869;
+  opacity: .9;
+}
+
+.sepal{
+  fill: #7fbf83;
+  stroke: #4f8b5a;
+  stroke-width: .5;
+  transform-origin: 0px 0px;
+}
+.sepal-1{ animation: sepalBreathe 4s ease-in-out infinite; }
+.sepal-2{ animation: sepalBreathe 4s ease-in-out infinite .3s; }
+.sepal-3{ animation: sepalBreathe 4s ease-in-out infinite .6s; }
+
+@keyframes sepalBreathe{
+  0%, 100%{ transform: scale(1); }
+  50%{ transform: scale(1.03); }
+}
+
+/* ---------------------------------------------------------
+   BUTTONS — glassmorphism
+--------------------------------------------------------- */
+.btn{
+  position: relative;
+  font-family: var(--sans);
+  font-size: 15px;
+  letter-spacing: .04em;
+  color: var(--ivory);
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-brd);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+  transition: transform .35s var(--ease-bloom), box-shadow .35s var(--ease-bloom), background .35s;
+}
+
+.btn:hover{
+  transform: translateY(-3px);
+  background: rgba(255, 235, 240, 0.14);
+  box-shadow: 0 12px 36px rgba(232,166,193,0.28), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.btn:active{ transform: translateY(0px) scale(.98); }
+
+.btn--primary{
+  background: linear-gradient(135deg, rgba(232,166,193,0.28), rgba(240,193,132,0.20));
+  border-color: rgba(255,255,255,0.35);
+  animation: btnPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes btnPulse{
+  0%, 100%{ box-shadow: 0 8px 30px rgba(232,166,193,0.18), inset 0 1px 0 rgba(255,255,255,0.15); }
+  50%{ box-shadow: 0 8px 40px rgba(232,166,193,0.42), inset 0 1px 0 rgba(255,255,255,0.25); }
+}
+
+.heart-icon{ display: inline-block; animation: heartBeat 1.6s ease-in-out infinite; }
+@keyframes heartBeat{
+  0%, 100%{ transform: scale(1); }
+  25%{ transform: scale(1.18); }
+  40%{ transform: scale(1); }
+}
+
+.btn.is-hidden{ display:none; }
+
+/* ---------------------------------------------------------
+   FLOWER
+--------------------------------------------------------- */
+.flower-wrap{
+  position: relative;
+  width: min(78vw, 340px);
+  margin: 4px auto 6px;
+  animation: flowerFloat 6s ease-in-out infinite;
+}
+
+@keyframes flowerFloat{
+  0%, 100%{ transform: translateY(0) rotate(-0.6deg); }
+  50%{ transform: translateY(-10px) rotate(0.6deg); }
+}
+
+.flower-glow{
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 260px;
+  height: 260px;
+  transform: translate(-50%, -50%) scale(0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(248,223,176,0.55) 0%, rgba(232,166,193,0.30) 45%, transparent 72%);
+  filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease, transform 1.4s var(--ease-bloom);
+}
+
+.flower-wrap.is-bloomed .flower-glow{
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: glowPulse 3.4s ease-in-out infinite 1.4s;
+}
+
+@keyframes glowPulse{
+  0%, 100%{ filter: blur(6px) brightness(1); }
+  50%{ filter: blur(10px) brightness(1.25); }
+}
+
+.flower-svg{ width: 100%; height: auto; overflow: visible; }
+
+.fleaf{ opacity: 0; transform: scale(.4); transform-origin: 200px 400px; transition: opacity .9s ease .2s, transform .9s var(--ease-bloom) .2s; }
+.fstem{ opacity: .0; stroke-dasharray: 200; stroke-dashoffset: 200; transition: stroke-dashoffset 1.1s var(--ease-bloom), opacity .3s; }
+
+.flower-wrap.is-blooming .fstem{ opacity: .95; stroke-dashoffset: 0; }
+.flower-wrap.is-blooming .fleaf{ opacity: .95; transform: scale(1); }
+
+/* Petals are generated in JS as <path class="petal"> inside petal-layer groups */
+.petal{
+  transform-origin: 0px 0px;
+  transform: scale(0.05) translateY(6px);
+  opacity: 0;
+  filter: drop-shadow(0 4px 10px rgba(74,31,61,0.35));
+  transition: transform 1.05s var(--ease-bloom), opacity .6s ease;
+}
+
+.flower-wrap.is-blooming .petal{
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.flower-center{
+  transform-origin: 200px 260px;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform .9s var(--ease-bloom) .3s, opacity .5s ease .3s;
+  filter: drop-shadow(0 0 10px rgba(240,193,132,0.65));
+}
+.flower-wrap.is-blooming .flower-center{ transform: scale(1); opacity: 1; }
+
+.center-dot{
+  fill: #b9722f;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.flower-wrap.is-bloomed .center-dot{ opacity: .8; }
+
+/* gentle continuous shimmer once fully bloomed */
+.flower-wrap.is-bloomed .flower-svg{ animation: petalsShimmer 5s ease-in-out infinite; }
+@keyframes petalsShimmer{
+  0%, 100%{ filter: brightness(1) saturate(1); }
+  50%{ filter: brightness(1.06) saturate(1.08); }
+}
+
+/* ---------------------------------------------------------
+   BLOOM TEXT
+--------------------------------------------------------- */
+.bloom-text{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1s var(--ease-bloom), transform 1s var(--ease-bloom);
+  margin-top: 6px;
+}
+.bloom-text.is-visible{ opacity: 1; transform: translateY(0); }
+
+.title-serif{
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(24px, 5vw, 38px);
+  color: var(--ivory);
+  margin: 6px 0 14px;
+  text-shadow: 0 0 22px rgba(232,166,193,0.35);
+}
+
+.poem{
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(16px, 2.6vw, 20px);
+  line-height: 1.7;
+  color: var(--rose-soft);
+  max-width: 420px;
+  margin: 0 auto 26px;
+}
+
+/* ---------------------------------------------------------
+   MESSAGE CARD
+--------------------------------------------------------- */
+.message-card{
+  margin-top: 26px;
+  max-width: 460px;
+  width: 100%;
+  padding: 34px 30px 30px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-brd);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.18);
+  position: relative;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(.97);
+  transition: opacity .8s var(--ease-bloom), transform .8s var(--ease-bloom), visibility 0s linear .8s;
+}
+
+.message-card.is-visible{
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition: opacity .8s var(--ease-bloom), transform .8s var(--ease-bloom), visibility 0s linear 0s;
+}
+
+.message-body{
+  font-family: var(--serif);
+  font-size: clamp(16px, 2.4vw, 19px);
+  line-height: 1.85;
+  color: var(--ivory);
+  white-space: pre-line;
+  margin: 4px 0 18px;
+}
+
+.signature{
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--gold-soft);
+  font-size: 15px;
+  margin: 0;
+  text-align: right;
+}
+
+.close-btn{
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-brd);
+  background: rgba(255,255,255,0.08);
+  color: var(--ivory);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .3s, transform .3s;
+}
+.close-btn:hover{ background: rgba(255,255,255,0.2); transform: rotate(90deg); }
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+@media (max-width: 480px){
+  .stage{ padding: 24px 16px 40px; }
+  .bud-svg{ width: 120px; }
+  .flower-wrap{ width: 82vw; }
+  .btn{ padding: 13px 22px; font-size: 14px; }
+  .message-card{ padding: 26px 20px 22px; }
+}
+
+@media (min-width: 900px){
+  .flower-wrap{ width: 400px; }
+}
